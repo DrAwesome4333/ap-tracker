@@ -25,4 +25,4 @@ Some assets are distributed under a separate License.
 
 In those cases a LICENSE.md or LICENSE.txt file will be provided in the relevant directories.
 
-- [Archipelago Logo License](./public/LICENSE.md)
+- [Archipelago Logo License](./public/AP-ASSETS-LICENSE.md)

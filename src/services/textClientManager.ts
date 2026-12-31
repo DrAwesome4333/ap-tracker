@@ -239,10 +239,15 @@ class TextClientManager {
 
     processCommand = (text: string) => {
         this.echo(text, "underline");
-        switch (text) {
+        switch (text.trim()) {
             case "help": {
                 this.echo("Available commands:", null);
                 this.echo("/help: Display this helpful message", null);
+                this.echo("/clear: Clear all messages", null);
+                break;
+            }
+            case "clear": {
+                this.clear();
                 break;
             }
             default: {
@@ -294,6 +299,14 @@ class TextClientManager {
                 this.#historyListeners.delete(listener);
             };
         };
+    };
+
+    /**
+     * Clears all messages from the client window
+     */
+    clear = () => {
+        this.#messages = [];
+        this.#callMessageListeners();
     };
 }
 

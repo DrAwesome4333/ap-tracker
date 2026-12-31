@@ -264,10 +264,10 @@ const generateSectionDef = (groups: { [s: string]: string[] }) => {
             const siblings = childTable.get(parent) ?? new Set();
             siblings.add(groupName);
             childTable.set(parent, siblings);
-            // remove checks from parent
+            // remove locations from parent
             finalGroups.set(
                 parent,
-                finalGroups.get(parent).difference(finalGroups.get(groupName))
+                finalGroups.get(parent).difference(groupSets.get(groupName))
             );
             if (DEBUG_PARENT_GROUP_ORGANIZATION) {
                 console.log(`Added ${groupName} as a child of ${parent}`);
@@ -300,12 +300,10 @@ const generateSectionDef = (groups: { [s: string]: string[] }) => {
                 const siblings = childTable.get(parent) ?? new Set();
                 siblings.add(groupName);
                 childTable.set(parent, siblings);
-                // remove checks from parent
+                // remove locations from parent
                 finalGroups.set(
                     parent,
-                    finalGroups
-                        .get(parent)
-                        .difference(finalGroups.get(groupName))
+                    finalGroups.get(parent).difference(groupSets.get(groupName))
                 );
                 if (DEBUG_PARENT_GROUP_ORGANIZATION) {
                     console.log(`Added ${groupName} as a child of ${parent}`);

@@ -8,6 +8,7 @@ import {
 import {
     CustomLocationTrackerDef_V2,
     SectionDef_V2,
+    SectionDefs_V2,
 } from "./formatDefinitions/CustomLocationTrackerFormat_V2";
 import { GamePackageWrapper } from "../../gamepackage/GamePackageWrapper";
 import { LocationId } from "../../locations/locationSource";
@@ -134,6 +135,7 @@ class CustomLocationTracker implements DropdownLocationTracker {
                     );
             let trackedLocations: Set<LocationId> = new Set();
             children.forEach((child) => {
+                if (!child) return;
                 trackedLocations = trackedLocations.union(
                     new Set(child.trackedLocations)
                 );
@@ -169,17 +171,28 @@ class CustomLocationTracker implements DropdownLocationTracker {
         };
 
         parseSection_string("root");
+
         // extra validation
         const remainingGroups = new Set(Object.keys(groups));
-        Object.entries(sections).forEach(([name, section]) => {
+        const visitSection = (name: string, section: SectionDef_V2) => {
             if (!this.sections.has(name)) {
-                this.errors.push(`Section ${name} can not be reached`);
+                this.errors.push(`Section ${name} cannot be reached`);
             }
             const sectionGroups =
                 typeof section.groups === "string"
                     ? [section.groups]
                     : [...(section.groups ?? [])];
+
+            if (section.children && !Array.isArray(section.children)) {
+                Object.entries(section.children).forEach(
+                    ([childName, childSection]) =>
+                        visitSection(childName, childSection)
+                );
+            }
             sectionGroups.forEach((name) => remainingGroups.delete(name));
+        };
+        Object.entries(sections).forEach(([name, section]) => {
+            visitSection(name, section);
         });
         remainingGroups.forEach((name) =>
             this.errors.push(`Group ${name} is unused.`)
