@@ -121,6 +121,8 @@ class APConnector implements LocationSource, ItemSource {
     #items: Map<number, Item> = new Map();
     #roomOptions: RoomOptions = null;
     #hintPoints = 0;
+    #textClientManager: TextClientManager;
+    #lastSeedName: string = null;
     #hintManager: HintManager;
 
     constructor({ textClientManager, hintManager }: APConnectorParams) {
@@ -174,6 +176,8 @@ class APConnector implements LocationSource, ItemSource {
         });
 
         setupAPTextSync(this.client, textClientManager);
+        this.#textClientManager = textClientManager;
+
         hintManager.initializeListeners(this.client);
         this.#hintManager = hintManager;
     }
@@ -426,6 +430,11 @@ class APConnector implements LocationSource, ItemSource {
                 let seedMatchesSave = false;
                 const slotNumber = this.client.players.self.slot;
                 const game = this.client.game;
+
+                if (this.#lastSeedName !== seedName) {
+                    this.#lastSeedName = seedName;
+                    this.#textClientManager?.clear();
+                }
 
                 if (multiSlot) {
                     const multiDetails = MultiWorldService.getMultiWorld(

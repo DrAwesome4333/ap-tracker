@@ -429,6 +429,7 @@ const clientCommands: Record<
     "!release": null,
     "!getitem": getItemComplete,
     "/help": null,
+    "/clear": null,
 };
 
 const baseList = Object.keys(clientCommands);
