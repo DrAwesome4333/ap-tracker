@@ -14,6 +14,7 @@ export default defineConfig({
         // Change the output directory from 'dist' to 'build'
         outDir: "build",
         emptyOutDir: true,
+        license: { fileName: "DEPENDENCY-LICENSE.md" },
     },
     css: {
         lightningcss: {
