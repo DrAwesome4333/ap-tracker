@@ -254,7 +254,7 @@ const SectionView = ({
                         >
                             {locationTracker?.manifest.locationTrackerType ===
                             LocationTrackerType.dropdown
-                                ? (section?.title ?? "Loading...")
+                                ? (section?.title ?? name ?? "Loading...")
                                 : `Unsupported tracker type ${locationTracker?.manifest.locationTrackerType}`}{" "}
                             <i>
                                 {clearedLocationCount}
