@@ -118,8 +118,8 @@ const SectionView = ({
         } else if (locationOrder === "lexical") {
             return a.name < b.name ? -1 : 1;
         }
-        // leave ordering as listed
-        return -1;
+        // leave ordering as listed, Array.sort() is stable
+        return 0;
     };
 
     /**
