@@ -313,7 +313,7 @@ const OptionsScreen = () => {
 
             <OptionBlock title="Attributions">
                 <img
-                    src="./icon.svg"
+                    src="./ap-assets/icon.svg"
                     width={"64px"}
                     style={{ float: "left", marginRight: "1em" }}
                 />
